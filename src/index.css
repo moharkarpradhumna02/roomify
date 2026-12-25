@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+
+  --color-mint-50: #F2FBF7;
+  --color-mint-100: #E2F6ED;
+  --color-mint-200: #C3ECDA;
+  --color-mint-300: #98D8BE;
+  --color-mint-400: #6DC4A0;
+  --color-mint-500: #48A983;
+  --color-mint-600: #358767;
+  --color-ink: #181A1F;
+  --color-slate-muted: #6B7280;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F8F9;
+    color: #181A1F;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Signature Roomify architectural perspective/ortho grid background */
+.roomify-grid-bg {
+  background-color: #F6F7F9;
+  background-image:
+    linear-gradient(to right, rgba(24, 26, 31, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 26, 31, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle glassmorphic floating panel matching the screenshot */
+.roomify-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(24, 26, 31, 0.06);
+  box-shadow: 0 10px 30px -8px rgba(17, 24, 39, 0.07), 0 2px 6px -1px rgba(17, 24, 39, 0.03);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(24, 26, 31, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 26, 31, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
